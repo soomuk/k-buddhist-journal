@@ -1,6 +1,7 @@
 MIT License
 
-Copyright (c) 2026 수묵학술문화연구소 (Soomuk)
+Copyright (c) 2026 한민수(동명대), 진영아(신라대)
+Copyright (c) 2026 Han Minsu (Tongmyong University), Jin Youngah (Silla University)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -21,7 +22,18 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ---
-Note: The journal submission guidelines under
+Scope of this license / 이 라이선스의 적용 범위
+
+Covered (MIT): the skill instructions (SKILL.md, references/review-rules.md,
+references/journal-index.md), scripts/, and the repository documentation,
+written by the authors named above.
+
+NOT covered: the journal submission guidelines in
 plugins/k-buddhist-journal/skills/journal-review/references/pdfs/ and
-references/journals/ are documents published by their respective academic
-societies. They are included for reference and are not covered by this license.
+plugins/k-buddhist-journal/skills/journal-review/references/journals/.
+They are works of the respective academic societies and publishers, and
+their copyright remains with them. See NOTICE.md.
+
+MIT 적용: 위 두 저작자가 쓴 스킬 지침·스크립트·저장소 문서.
+MIT 미적용: references/pdfs/, references/journals/의 학술지 투고규정.
+그 저작권은 각 학회·발행기관에 있습니다. 자세한 내용은 NOTICE.md를 보세요.

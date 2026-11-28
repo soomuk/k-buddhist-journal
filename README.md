@@ -1,10 +1,10 @@
-<p align="center"><img src=".claude-plugin/icon.png" width="160" alt="수묵학술문화연구소"></p>
+<p align="center"><img src=".claude-plugin/icon.png" width="160" alt="K-Buddhist Journal"></p>
 
 # K-Buddhist Journal — 한국 불교학 학술지 편집검토 스킬
 
 한국 불교학 학술지 29종의 투고규정·원고작성요령을 내장한 Claude 스킬입니다. 학술지 이름과 원고만 주면 그 학술지 규정에 따라 형식·각주·참고문헌·대장경 표기·오탈자·사실관계를 전수 점검합니다. 결과는 편집자가 바로 반영할 수 있는 편집점검보고서(.docx)로 나옵니다.
 
-**제작** 수묵학술문화연구소 (Soomuk) · **라이선스** [MIT](LICENSE)
+**제작** 한민수(동명대), 진영아(신라대) · **라이선스** 스킬은 [MIT](LICENSE), 학술지 규정 문서는 각 학회 소유([NOTICE](NOTICE.md))
 
 ---
 
@@ -70,7 +70,7 @@ Claude가 스킬 파일을 가져와서 저장 카드나 `journal-review.zip` �
 2. 저널 전용 편집 기준표 작성
 3. 논문별 전수 검토: 형식, 문장, 각주, 참고문헌, 불교학 문헌·대장경 표기, 사실관계
 4. 수정사항 표 작성: 등급(필수수정·강력권고·권고·확인필요), 위치, 수정안, 규정 근거
-5. 편집점검보고서 `.docx` 저장
+5. 편집점검보고서 `.docx` 저장 (쪽 아래와 보고서 끝에 스킬 제작자 표시가 자동으로 들어갑니다)
 
 - **원고 형식**: PDF, DOCX, HWPX, ZIP을 받습니다. 구형 HWP는 PDF나 HWPX로 저장해서 주세요.
 - **목록에 없는 학술지**: 투고규정 PDF를 함께 주면 같은 절차로 검토합니다.
@@ -87,11 +87,15 @@ Claude가 스킬 파일을 가져와서 저장 카드나 `journal-review.zip` �
 
 ```
 .claude-plugin/marketplace.json        ← 플러그인 마켓 등록 정보
+LICENSE                                ← 스킬 라이선스(MIT)와 적용 범위
+NOTICE.md                              ← 학술지 규정 문서의 권리 구분
+CITATION.cff                           ← 인용 정보
 dist/journal-review.zip                ← 채팅·앱 설치용 스킬 묶음
 plugins/k-buddhist-journal/
 ├─ .claude-plugin/plugin.json          ← 플러그인 정보(버전)
 └─ skills/journal-review/
    ├─ SKILL.md                         ← 검토 절차
+   ├─ LICENSE.txt                      ← 스킬 묶음용 라이선스 사본
    ├─ references/
    │  ├─ journal-index.md              ← 학술지 목록
    │  ├─ review-rules.md               ← 정밀 검토 세부 규칙
@@ -117,4 +121,19 @@ plugins/k-buddhist-journal/
 - AI 검토 결과는 참고자료입니다. 최종 판단은 연구자·편집자가 직접 해야 합니다.
 - 인명·생몰연대·문헌명·대장경 번호·최신 투고규정은 반드시 사람이 재확인하십시오.
 - 수록된 규정은 수집 시점 기준입니다. 학회 홈페이지에서 최신 규정을 확인하고, 바뀌었다면 최신 PDF를 함께 주십시오.
-- 학술지 규정 문서(`references/pdfs/`, `references/journals/`)의 저작권은 각 학회에 있으며 MIT 라이선스 대상이 아닙니다.
+
+---
+
+## 저작권과 라이선스
+
+| 대상 | 권리자 | 조건 |
+|---|---|---|
+| 스킬 지침·스크립트·문서 | 한민수(동명대), 진영아(신라대) | [MIT](LICENSE) |
+| 학술지 투고규정 원문(`references/pdfs/`, `references/journals/`) | 각 학술지 발행 학회·기관 | **MIT 대상 아님.** 비영리 참고용으로 원문 그대로 수록 |
+| 편집점검보고서(결과물) | 원고 저자·검토자 | 스킬 제작자 표시 유지 요청 |
+
+- 학술지 규정의 권리는 각 학회에 있습니다. 학회가 수록 중단이나 수정을 원하시면 [Issues](https://github.com/soomuk/k-buddhist-journal/issues)로 알려 주십시오. 바로 반영합니다. 자세한 내용은 [NOTICE.md](NOTICE.md)를 보세요.
+- 스킬을 고쳐 다시 배포할 때는 LICENSE의 저작권 표시(한민수·진영아)를 그대로 남겨야 합니다.
+- 연구·편집에 이 스킬을 썼다면 다음처럼 밝혀 주시면 감사하겠습니다. GitHub 오른쪽의 **Cite this repository**에서도 복사할 수 있습니다.
+
+  > 한민수·진영아, 「K-Buddhist Journal: 한국 불교학 학술지 편집검토 스킬」, v1.1.0, 2026, https://github.com/soomuk/k-buddhist-journal

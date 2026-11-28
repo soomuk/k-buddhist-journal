@@ -5,6 +5,11 @@
 
 지원: # 제목(1~4단계), 표(| 구분), 글머리·번호 목록, 체크리스트(- [ ]),
       **굵게**, *기울임*, `코드`, 구분선(---). 그 밖의 줄은 일반 문단.
+
+제작 표시: 모든 쪽 아래에 스킬 제작자와 쪽 번호를 넣고, 문서 속성에 제작자를 적는다.
+          보고서에 제작 표시 블록이 없으면 끝에 붙인다.
+
+Copyright (c) 2026 한민수(동명대), 진영아(신라대) · MIT License
 """
 import re
 import sys
@@ -24,6 +29,16 @@ GRADE_COLORS = {
     "[권고]": RGBColor(0x1F, 0x5F, 0x99),
     "[확인필요]": RGBColor(0x6B, 0x3F, 0xA0),
 }
+SKILL_AUTHORS = "한민수(동명대), 진영아(신라대)"
+SKILL_URL = "https://github.com/soomuk/k-buddhist-journal"
+FOOTER_TEXT = f"journal-review 편집점검보고서 · 스킬 제작 {SKILL_AUTHORS}"
+CREDIT_MARK = "**제작 표시**"
+CREDIT_BLOCK = (
+    f"{CREDIT_MARK} 이 보고서는 journal-review 스킬(K-Buddhist Journal)로 작성한 AI 보조 편집검토 자료입니다. "
+    f"스킬 제작: {SKILL_AUTHORS} · {SKILL_URL} · 스킬 라이선스 MIT. "
+    "검토 기준으로 쓴 학술지 투고규정의 저작권은 해당 학회에 있습니다. "
+    "인명·생몰연대·문헌명·대장경 번호·최신 투고규정은 사람이 최종 확인해야 합니다."
+)
 INLINE = re.compile(r"(\*\*[^*]+\*\*|\*[^*\s][^*]*\*|`[^`]+`)")
 
 
@@ -108,6 +123,35 @@ def add_table(doc, rows):
     doc.add_paragraph()
 
 
+def add_page_field(par):
+    """쪽 번호 필드(PAGE)를 넣는다."""
+    run = par.add_run()
+    set_font(run, size=8)
+    for tag, text in (("begin", None), (None, "PAGE"), ("end", None)):
+        if tag:
+            el = OxmlElement("w:fldChar")
+            el.set(qn("w:fldCharType"), tag)
+        else:
+            el = OxmlElement("w:instrText")
+            el.set(qn("xml:space"), "preserve")
+            el.text = text
+        run._r.append(el)
+
+
+def add_credit_footer(doc):
+    """모든 쪽 아래에 스킬 제작 표시와 쪽 번호를 넣는다."""
+    grey = RGBColor(0x66, 0x66, 0x66)
+    for sec in doc.sections:
+        par = sec.footer.paragraphs[0]
+        par.alignment = 1  # 가운데
+        set_font(par.add_run(FOOTER_TEXT + "  ·  "), size=8, color=grey)
+        add_page_field(par)
+    props = doc.core_properties
+    props.comments = CREDIT_BLOCK.replace("**", "")
+    props.keywords = f"journal-review; {SKILL_AUTHORS}"
+    props.category = "편집점검보고서"
+
+
 def convert(md_path, out_path):
     doc = Document()
     sec = doc.sections[0]
@@ -120,7 +164,9 @@ def convert(md_path, out_path):
     normal.font.name = FONT
     normal.element.rPr.rFonts.set(qn("w:eastAsia"), FONT)
 
-    lines = open(md_path, encoding="utf-8").read().splitlines()
+    lines = open(md_path, encoding="utf-8-sig").read().splitlines()
+    if not any(CREDIT_MARK in ln for ln in lines):
+        lines += ["", "---", CREDIT_BLOCK]
     i, n = 0, len(lines)
     in_code = False
     title_done = False
@@ -178,6 +224,7 @@ def convert(md_path, out_path):
             text = re.sub(r"^>\s?", "", line.strip())
             add_inline(doc.add_paragraph(), text)
         i += 1
+    add_credit_footer(doc)
     doc.save(out_path)
     print(f"저장 완료: {out_path}")
 

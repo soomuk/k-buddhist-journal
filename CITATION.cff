@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "이 스킬을 연구·편집 작업에 썼다면 아래와 같이 밝혀 주십시오. If you use this skill, please cite it as below."
+title: "K-Buddhist Journal: 한국 불교학 학술지 편집검토 스킬 (journal-review)"
+type: software
+authors:
+  - family-names: Han
+    given-names: Minsu
+    affiliation: "Tongmyong University (동명대학교)"
+  - family-names: Jin
+    given-names: Youngah
+    affiliation: "Silla University (신라대학교)"
+version: 1.1.0
+date-released: 2026-11-28
+license: MIT
+repository-code: "https://github.com/soomuk/k-buddhist-journal"
+url: "https://github.com/soomuk/k-buddhist-journal"
+keywords:
+  - buddhist-studies
+  - academic-journal
+  - copy-editing
+  - style-guide
+  - 불교학
+  - 학술지 편집
